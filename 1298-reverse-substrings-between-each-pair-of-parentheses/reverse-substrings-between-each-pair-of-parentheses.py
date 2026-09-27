@@ -1,33 +1,30 @@
 class Solution:
     def reverseParentheses(self, s: str) -> str:
         n = len(s)
+        paired = [0] * n
         stack = []
-        pair = [0] * n
         
-        # Step 1: Precompute the matching pairs of parentheses
-        for i in range(n):
-            if s[i] == '(':
+        # Step 1: Pair up the matching parentheses
+        for i, char in enumerate(s):
+            if char == '(':
                 stack.append(i)
-            elif s[i] == ')':
+            elif char == ')':
                 j = stack.pop()
-                pair[i] = j
-                pair[j] = i
+                paired[i] = j
+                paired[j] = i
                 
-        # Step 2: Traverse the string using the "wormhole" technique
+        # Step 2: Traverse and build the result
         res = []
         i = 0
         direction = 1
         
         while i < n:
             if s[i] == '(' or s[i] == ')':
-                # Teleport to the matching parenthesis and reverse direction
-                i = pair[i]
+                # Teleport to the matching bracket and reverse direction
+                i = paired[i]
                 direction = -direction
             else:
-                # Add the character to our result
                 res.append(s[i])
-            
-            # Move to the next index in the current direction
             i += direction
             
         return "".join(res)
