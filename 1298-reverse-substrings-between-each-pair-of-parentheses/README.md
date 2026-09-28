@@ -3,7 +3,7 @@
 <p>Reverse the strings in each pair of matching parentheses, starting from the innermost one.</p>
 
 <p>Your result should <strong>not</strong> contain any brackets.</p>
-
+ 
 <p>&nbsp;</p>
 <p><strong class="example">Example 1:</strong></p>
 
