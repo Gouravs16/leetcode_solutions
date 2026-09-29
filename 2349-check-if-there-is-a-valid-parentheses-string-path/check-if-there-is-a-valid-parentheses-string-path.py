@@ -31,4 +31,4 @@ class Solution:
             # Move down or right
             return dfs(r + 1, c, balance) or dfs(r, c + 1, balance)
             
-        return dfs(0, 0, 0)
+        return dfs(0, 0, 0)  
