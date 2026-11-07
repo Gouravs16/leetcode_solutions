@@ -33,3 +33,4 @@ class Solution:
             heapq.heappush(busy_servers, (t + task_time, weight, index))
             
         return ans
+        
