@@ -1,3 +1,6 @@
+from collections import Counter
+
 class Solution:
     def toggleLightBulbs(self, bulbs: list[int]) -> list[int]:
-       return sorted(filter(lambda b: Counter(bulbs)[b]%2 ==1, set(bulbs)))
+        counts = Counter(bulbs)
+        return sorted(filter(lambda b: counts[b] % 2, counts))
